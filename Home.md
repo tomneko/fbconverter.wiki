@@ -1,3 +1,3 @@
 Welcome to the fbconverter wiki!
 
-[[English]] [[Japanese]]
+[[English]] || [[Japanese]]
