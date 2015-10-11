@@ -4,10 +4,10 @@
 
 名前の通り、Firebird のデータベースを別のデータベースに変換します。例えば…
 
-    SJIS_0208 の DB を UNICODE_FSS / UTF-8 にコンバートしたい！
-    (実は CharSet が "NONE" のまま使っちゃってるんだ...)
-    Firebird サーバのバージョンアップついでに ODS のバージョンも上げたい！
-    バックアップを取るついでにスウィープしてファイルサイズも小さくしたい！
+* SJIS_0208 の DB を UNICODE_FSS / UTF-8 にコンバートしたい！
+* (実は CharSet が "NONE" のまま使っちゃってるんだ...)
+* Firebird サーバのバージョンアップついでに ODS のバージョンも上げたい！
+* バックアップを取るついでにスウィープしてファイルサイズも小さくしたい！
 
 という場合に使えます。MIT ライセンスのオープンソースで、Delphi XE4 以降でコンパイルできます。すぐに使えるバイナリも配布されています。
 Firebird Database Converter の動作に必要なもの
@@ -16,27 +16,27 @@ Firebird Database Converter の動作に必要なもの
 
 変換元 / 変換先用として、
 
-    Firebird 1.0 クライアント
-    Firebird 1.5 クライアント
-    Firebird 2.0 クライアント
-    Firebird 2.1 クライアント
-    Firebird 2.5 クライアント
+* Firebird 1.0 クライアント
+* Firebird 1.5 クライアント
+* Firebird 2.0 クライアント
+* Firebird 2.1 クライアント
+* Firebird 2.5 クライアント
 
 が同梱されており、さらに変換先用として。
 
-    Firebird Embedded Server 1.5
-    Firebird Embedded Server 2.0
-    Firebird Embedded Server 2.1
-    Firebird Embedded Server 2.5
+* Firebird Embedded Server 1.5
+* Firebird Embedded Server 2.0
+* Firebird Embedded Server 2.1
+* Firebird Embedded Server 2.5
 
 が同梱されています。つまり、すべてのバージョンへ変換できるという事です。但し、新しいバージョンから古いバージョンへのコンバートは当然うまくいかない事もあります。
 ## Firebird Database Converter のコンパイルに必要なもの
 
 自前でコンパイルして使いたいのであれば、以下の環境が必要となります。
 
-    Embarcadero Delphi (XE4 以降)
-    ZeosDBO (7.1.2)
-    AsyncCalls (2.99)
+* Embarcadero Delphi (XE4 以降)
+* ZeosDBO (7.1.2)
+* AsyncCalls (2.99)
 
 ZeosDBO は TDataSet 派生の DB 接続コンポーネントです (概要はこちら)。簡単に言えば FireDAC みたいなものです。AsyncCalls はマルチスレッドのライブラリです。
 
@@ -59,8 +59,8 @@ Firebird Database Converter に ZeosDBO を使うのは早々に決まりまし�
 
 で、あらかたメタデータが吐けるようになった段階でおかしな事に気付きました。
 
-    変換すると文字化けするぞ？
-    BLOB があるとコンバートがやたら遅いぞ？
+* 変換すると文字化けするぞ？
+* BLOB があるとコンバートがやたら遅いぞ？
 
 またか…
 
@@ -68,12 +68,12 @@ Firebird Database Converter に ZeosDBO を使うのは早々に決まりまし�
 
 この件ですが、実は Delphi Forum に既に投稿してあります。いくつかの解決策は Firebird日本ユーザー会や Firebird の書籍でおなじみ林さんが Zeos のバグトラッカーに報告＆パッチ提供されています。
 
-    #111 Firebird Blob Sub Type:
-    Blob サブタイプ -1 でエラーになる
-    #114 Truncate system field value with multibyte character set on Firebird:
-    マルチバイト環境だとシステムテーブルのフィールド名を取得しようとした時にフィールド名が途中で切れてしまう
-    #115 Firebird SJIS_0208 is set to EUC :
-    文字コードが Shift_JIS (SJIS_0208) でも何故か EUC_JP で変換される (Lazurus / FPC 対応のせい？)
+* [#111 Firebird Blob Sub Type](http://sourceforge.net/p/zeoslib/tickets/111/)<br>
+Blob サブタイプ -1 でエラーになる
+* [#114 Truncate system field value with multibyte character set on Firebird](http://sourceforge.net/p/zeoslib/tickets/114/)<br>
+マルチバイト環境だとシステムテーブルのフィールド名を取得しようとした時にフィールド名が途中で切れてしまう
+* [#115 Firebird SJIS_0208 is set to EUC](http://sourceforge.net/p/zeoslib/tickets/115/)<br>
+文字コードが Shift_JIS (SJIS_0208) でも何故か EUC_JP で変換される (Lazurus / FPC 対応のせい？)
 
 致命的なのが TRIM の件です。これは多くのユーザが指摘していますが、Zeos では Firebird 1.0 / 1.5 を指定できるようになっているのに、7.1.2 よりも後のバージョンだと Firebird 1.0 / 1.5 なサーバでエラーが出まくります。これはシステムテーブルから情報を取得するのに TRIM() という関数を使っているからですが、TRIM() は Firebird 2.0.x 以降にしか存在しません (以前は UDF)。
 
@@ -109,18 +109,17 @@ Zeos を使ってみたいと思われた方は ClientCodepage (クライアン�
 次は変換先の設定です。<br>
 ![](http://ht-deko.com/dk_pic/fbc_05.png)
 
-    変換先の Firebird サーバに接続するクライアントのバージョンです。変換先には同梱されている Firebird Embedded Server を使う事もできます。
-    変換先の Firebird サーバホスト名です。ローカルで変換するには localhost や 127.0.0.1 を指定します。
-    変換先の Firebird サーバポート番号です。ポート番号を変更していなければ 3050 でいいです。
-    変換先のデータベースファイル名です。Firebird サーバがリモートにある場合にはサーバから見たパスで記述する必要があります。
-    ローカルにデータベースを保存する場合には参照ダイアログを開いて保存先およびファイル名を指定する事が出来ます。
-    変換先の Firebird サーバに接続するためのユーザ名です。通常は SYSDBA でいいです。
-    変換先の Firebird サーバに接続するためのパスワードです。Windows の場合にはデフォルトで masterkey ですが、Linux サーバの場合には masterkey ではない事があります。
-    変換先のサーバに接続できるかどうかのテストを行います。
-![](http://ht-deko.com/dk_pic/fbc_03.png)
-
-    変換先のサーバのバージョンと 1. で指定したクライアントのバージョンに相違がある場合には上記のダイアログが出ます。[はい] を押すと 1. を 変換先のサーバのバージョンと同じものに変更します。
-    変換先のデータベースの文字コードです。デフォルトで Unicode 系の文字コード (UNICODE_FSS / UTF8) が指定されます。
+1. 変換先の Firebird サーバに接続するクライアントのバージョンです。変換先には同梱されている Firebird Embedded Server を使う事もできます。
+2. 変換先の Firebird サーバホスト名です。ローカルで変換するには localhost や 127.0.0.1 を指定します。
+3. 変換先の Firebird サーバポート番号です。ポート番号を変更していなければ 3050 でいいです。
+4. 変換先のデータベースファイル名です。Firebird サーバがリモートにある場合にはサーバから見たパスで記述する必要があります。
+5. ローカルにデータベースを保存する場合には参照ダイアログを開いて保存先およびファイル名を指定する事が出来ます。
+6. 変換先の Firebird サーバに接続するためのユーザ名です。通常は SYSDBA でいいです。
+7. 変換先の Firebird サーバに接続するためのパスワードです。Windows の場合にはデフォルトで masterkey ですが、Linux サーバの場合には masterkey ではない事があります。
+8. 変換先のサーバに接続できるかどうかのテストを行います。<br>
+![](http://ht-deko.com/dk_pic/fbc_03.png)<br>
+変換先のサーバのバージョンと 1. で指定したクライアントのバージョンに相違がある場合には上記のダイアログが出ます。[はい] を押すと 1. を変換先のサーバのバージョンと同じものに変更します。
+9. 変換先のデータベースの文字コードです。デフォルトで Unicode 系の文字コード (UNICODE_FSS / UTF8) が指定されます。
 
 ## Firebird Database Converter の使い方 (変換オプション)
 
