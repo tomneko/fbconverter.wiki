@@ -125,39 +125,39 @@ Zeos を使ってみたいと思われた方は ClientCodepage (クライアン�
 
 変換オプションの設定です。
 
-    Create empty database
-    空の DB を作成します。
-    Metadata Only
-    メタデータだけを生成します。メタデータは複数の SQL を列挙したもので、理屈的にはメタデータから DB を構成できます (内容も含めて)。
-    Verbose mode
-    変換状況を表示します。
-    Strict check
-    このチェックボックスの値は firebird.conf の RelaxedAliasChecking に反映されます。RelaxedAliasChecking の意味についてですが、詳細については林さんのブログの記事を確認してください。
-    Conversion from Integer to BigInt
-    Integer (32bit) のフィールドを BigInt (64bit) に置換してからコンバートします。
+* Create empty database<br>
+空の DB を作成します。
+* Metadata Only<br>
+メタデータだけを生成します。メタデータは複数の SQL を列挙したもので、理屈的にはメタデータから DB を構成できます (内容も含めて)。
+* Verbose mode<br>
+変換状況を表示します。
+* Strict check<br>
+このチェックボックスの値は firebird.conf の RelaxedAliasChecking に反映されます。RelaxedAliasChecking の意味についてですが、詳細については林さんのブログの記事を確認してください。
+* Conversion from Integer to BigInt<br>
+Integer (32bit) のフィールドを BigInt (64bit) に置換してからコンバートします。
 
 ## Firebird Database Converter の使い方 (環境設定)
 
 Firebird Database Converter には fbconverter.ini という設定ファイルがあり、書き換える事で挙動を変化させる事ができます。
 
-    DEFAULT_CHARSET
-    移行元データベースのデフォルトキャラクタセット。
-    (Default: SJIS_0208)
-    MAX_ERROR_LINE
-    Firebird サーバからエラーが返ってきた時に表示するエラーの最大行数。エラーに含まれる SQL が長大な場合に無駄にログが長くなるのを防止するための行数制限。
-    (Default: 5)
-    POST_DATA_SPLIT_SIZE
-    テーブルデータの移行時に分割処理するレコード数。マルチスレッドの場合は自動で "POST_DATA_SPLIT_SIZE / スレッド数" が設定される。最低値は 100。
-    (Default: 1000)
-    USE_MULTI_THREAD
-    マルチスレッド動作の有効(1)/無効(0)。
-    (Default: 1)
-    NUMBER_OF_IMPORT_THREAD
-    マルチスレッド有効時のスレッド数を指定。最低値は 2、最高値は "POST_DATA_SPLIT_SIZE / 2" となる。
-    (Default: 4)
-    WORK_DIR
-    VerboseMode で使用する作業用フォルダ。変換処理と同等のメタデータはここに保存される。
-    (Default: %USERPROFILE%\AppData\Roaming\Firebird Converter)
+* DEFAULT_CHARSET<br>
+移行元データベースのデフォルトキャラクタセット。<br>
+(Default: SJIS_0208)
+* MAX_ERROR_LINE<br>
+Firebird サーバからエラーが返ってきた時に表示するエラーの最大行数。エラーに含まれる SQL が長大な場合に無駄にログが長くなるのを防止するための行数制限。<br>
+(Default: 5)
+* POST_DATA_SPLIT_SIZE<br>
+テーブルデータの移行時に分割処理するレコード数。マルチスレッドの場合は自動で "POST_DATA_SPLIT_SIZE / スレッド数" が設定される。最低値は 100。<br>
+(Default: 1000)
+* USE_MULTI_THREAD<br>
+マルチスレッド動作の有効(1)/無効(0)。<br>
+(Default: 1)
+* NUMBER_OF_IMPORT_THREAD<br>
+マルチスレッド有効時のスレッド数を指定。最低値は 2、最高値は "POST_DATA_SPLIT_SIZE / 2" となる。<br>
+(Default: 4)
+* WORK_DIR<br>
+VerboseMode で使用する作業用フォルダ。変換処理と同等のメタデータはここに保存される。<br>
+(Default: %USERPROFILE%\AppData\Roaming\Firebird Converter)
 
 ## Firebird Database Converter の使い方 (注意点)
 
