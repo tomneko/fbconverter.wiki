@@ -82,7 +82,7 @@ Zeos 7.1.2 にはバグがあり、7.1.3 以降だと回避不可能なバグ (�
 それと完全に余談ですが、Zeos は文字コード変換が一段多いような気がします。普通ならサーバの文字コードとクライアントの文字コードだけ指定すればいいじゃないですか？DB 接続のミドルウェアって。でも Zeos はもう一つ文字コード変換を挟んでいるようなのです。例の EUC_JP 変換ロジックとか本来は不要な処理ですよね？文字化けするのを (文字コード変換ロジックを一段増やして) 無理矢理直したという経緯があるのでしょうかね？
 
 Zeos を使ってみたいと思われた方は ClientCodepage (クライアントの文字コード) / ControlsCodePage (GUI の文字コード) にご注意ください。「Firebird Database Converter のソースコード中の文字コード指定は変な事になってるなぁ？」と思われるかも知れませんが、実際問題としてああしないと文字化けします (w
-## Firebird Database Converter の使い方 (変換元)
+## 変換元の指定
 
 さて、Firebird Database Converter の使い方です。まずは変換元の設定から。
 
@@ -104,7 +104,7 @@ Zeos を使ってみたいと思われた方は ClientCodepage (クライアン�
 ![](http://ht-deko.com/dk_pic/fbc_04.png)<br>
     ODS (On Disk Structure) 番号等を取得できます。
 
-## Firebird Database Converter の使い方 (変換先)
+## 変換先の指定
 
 次は変換先の設定です。<br>
 ![](http://ht-deko.com/dk_pic/fbc_05.png)
@@ -121,7 +121,7 @@ Zeos を使ってみたいと思われた方は ClientCodepage (クライアン�
 変換先のサーバのバージョンと 1. で指定したクライアントのバージョンに相違がある場合には上記のダイアログが出ます。[はい] を押すと 1. を変換先のサーバのバージョンと同じものに変更します。
 9. 変換先のデータベースの文字コードです。デフォルトで Unicode 系の文字コード (UNICODE_FSS / UTF8) が指定されます。
 
-## Firebird Database Converter の使い方<br>(変換オプション)
+## 変換オプションの指定
 
 変換オプションの設定です。
 
@@ -136,7 +136,7 @@ Zeos を使ってみたいと思われた方は ClientCodepage (クライアン�
 * **Conversion from Integer to BigInt**<br>
 Integer (32bit) のフィールドを BigInt (64bit) に置換してからコンバートします。
 
-## Firebird Database Converter の使い方 (環境設定)
+## 環境設定ファイル
 
 Firebird Database Converter には fbconverter.ini という設定ファイルがあり、書き換える事で挙動を変化させる事ができます。
 
@@ -159,7 +159,7 @@ Firebird サーバからエラーが返ってきた時に表示するエラー�
 VerboseMode で使用する作業用フォルダ。変換処理と同等のメタデータはここに保存される。<br>
 (Default: %USERPROFILE%\AppData\Roaming\Firebird Converter)
 
-## Firebird Database Converter の使い方 (注意点)
+## 注意点
 
 幾つか注意点を。
 
