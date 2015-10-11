@@ -1,4 +1,4 @@
-Firebird Database Converter (fbconverter)
+# Firebird Database Converter (fbconverter)
 
 ![](http://ht-deko.com/dk_pic/fbc_01.png)
 
@@ -30,7 +30,7 @@ Firebird Database Converter の動作に必要なもの
     Firebird Embedded Server 2.5
 
 が同梱されています。つまり、すべてのバージョンへ変換できるという事です。但し、新しいバージョンから古いバージョンへのコンバートは当然うまくいかない事もあります。
-Firebird Database Converter のコンパイルに必要なもの
+## Firebird Database Converter のコンパイルに必要なもの
 
 自前でコンパイルして使いたいのであれば、以下の環境が必要となります。
 
@@ -82,32 +82,31 @@ Zeos 7.1.2 にはバグがあり、7.1.3 以降だと回避不可能なバグ (�
 それと完全に余談ですが、Zeos は文字コード変換が一段多いような気がします。普通ならサーバの文字コードとクライアントの文字コードだけ指定すればいいじゃないですか？DB 接続のミドルウェアって。でも Zeos はもう一つ文字コード変換を挟んでいるようなのです。例の EUC_JP 変換ロジックとか本来は不要な処理ですよね？文字化けするのを (文字コード変換ロジックを一段増やして) 無理矢理直したという経緯があるのでしょうかね？
 
 Zeos を使ってみたいと思われた方は ClientCodepage (クライアントの文字コード) / ControlsCodePage (GUI の文字コード) にご注意ください。「Firebird Database Converter のソースコード中の文字コード指定は変な事になってるなぁ？」と思われるかも知れませんが、実際問題としてああしないと文字化けします (w
-Firebird Database Converter の使い方 (変換元)
+## Firebird Database Converter の使い方 (変換元)
 
 さて、Firebird Database Converter の使い方です。まずは変換元の設定から。
 
 ![](http://ht-deko.com/dk_pic/fbc_02.png)
 
-    変換元の Firebird サーバに接続するクライアントのバージョンです。
-    変換元の Firebird サーバホスト名です。ローカルで変換するには localhost や 127.0.0.1 を指定します。
-    変換元の Firebird サーバポート番号です。ポート番号を変更していなければ 3050 でいいです。
-    変換元のデータベースファイル名です。Firebird サーバがリモートにある場合にはサーバから見たパスで記述する必要があります。ローカルファイルの場合には Explorer からファイルをドラッグ＆ドロップする事もできます。
-    ローカルにデータベースファイルがある場合には参照ダイアログを開いて指定する事が出来ます。
-    変換元の Firebird サーバに接続するためのユーザ名です。通常は SYSDBA でいいです。
-    変換元の Firebird サーバに接続するためのパスワードです。Windows の場合にはデフォルトで masterkey ですが、Linux サーバの場合には masterkey ではない事があります。
-    変換元のサーバに接続できるかどうかのテストを行います。
-![](http://ht-deko.com/dk_pic/fbc_03.png)
-
-    変換元のサーバのバージョンと 1. で指定したクライアントのバージョンに相違がある場合には上記のダイアログが出ます。[はい] を押すと 1. を 変換元のサーバのバージョンと同じものに変更します。
-    変換元のデータベースの文字コードです。判らない場合にはそのままにしておいてください。
-    変換元のデータベースの文字コードを自動判別し、9. を変更します。
-    変換元のデータベースの情報を表示します。
-![](http://ht-deko.com/dk_pic/fbc_04.png)
+1. 変換元の Firebird サーバに接続するクライアントのバージョンです。
+2. 変換元の Firebird サーバホスト名です。ローカルで変換するには localhost や 127.0.0.1 を指定します。
+3. 変換元の Firebird サーバポート番号です。ポート番号を変更していなければ 3050 でいいです。
+4. 変換元のデータベースファイル名です。Firebird サーバがリモートにある場合にはサーバから見たパスで記述する必要があります。ローカルファイルの場合には Explorer からファイルをドラッグ＆ドロップする事もできます。
+5. ローカルにデータベースファイルがある場合には参照ダイアログを開いて指定する事が出来ます。
+6. 変換元の Firebird サーバに接続するためのユーザ名です。通常は SYSDBA でいいです。
+7. 変換元の Firebird サーバに接続するためのパスワードです。Windows の場合にはデフォルトで masterkey ですが、Linux サーバの場合には masterkey ではない事があります。
+8. 変換元のサーバに接続できるかどうかのテストを行います。<br>
+![](http://ht-deko.com/dk_pic/fbc_03.png)<br>
+変換元のサーバのバージョンと 1. で指定したクライアントのバージョンに相違がある場合には上記のダイアログが出ます。[はい] を押すと 1. を 変換元のサーバのバージョンと同じものに変更します。
+10. 変換元のデータベースの文字コードです。判らない場合にはそのままにしておいてください。
+11. 変換元のデータベースの文字コードを自動判別し、9. を変更します。
+12. 変換元のデータベースの情報を表示します。<br>
+![](http://ht-deko.com/dk_pic/fbc_04.png)<br>
     ODS (On Disk Structure) 番号等を取得できます。
 
-Firebird Database Converter の使い方 (変換先)
+## Firebird Database Converter の使い方 (変換先)
 
-次は変換先の設定です。
+次は変換先の設定です。<br>
 ![](http://ht-deko.com/dk_pic/fbc_05.png)
 
     変換先の Firebird サーバに接続するクライアントのバージョンです。変換先には同梱されている Firebird Embedded Server を使う事もできます。
@@ -123,7 +122,7 @@ Firebird Database Converter の使い方 (変換先)
     変換先のサーバのバージョンと 1. で指定したクライアントのバージョンに相違がある場合には上記のダイアログが出ます。[はい] を押すと 1. を 変換先のサーバのバージョンと同じものに変更します。
     変換先のデータベースの文字コードです。デフォルトで Unicode 系の文字コード (UNICODE_FSS / UTF8) が指定されます。
 
-Firebird Database Converter の使い方 (変換オプション)
+## Firebird Database Converter の使い方 (変換オプション)
 
 変換オプションの設定です。
 
@@ -138,7 +137,7 @@ Firebird Database Converter の使い方 (変換オプション)
     Conversion from Integer to BigInt
     Integer (32bit) のフィールドを BigInt (64bit) に置換してからコンバートします。
 
-Firebird Database Converter の使い方 (環境設定)
+## Firebird Database Converter の使い方 (環境設定)
 
 Firebird Database Converter には fbconverter.ini という設定ファイルがあり、書き換える事で挙動を変化させる事ができます。
 
@@ -161,7 +160,7 @@ Firebird Database Converter には fbconverter.ini という設定ファイル�
     VerboseMode で使用する作業用フォルダ。変換処理と同等のメタデータはここに保存される。
     (Default: %USERPROFILE%\AppData\Roaming\Firebird Converter)
 
-Firebird Database Converter の使い方 (注意点)
+## Firebird Database Converter の使い方 (注意点)
 
 幾つか注意点を。
 
