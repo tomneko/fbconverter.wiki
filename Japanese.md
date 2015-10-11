@@ -38,7 +38,7 @@ Firebird Database Converter の動作に必要なもの
 * ZeosDBO (7.1.2)
 * AsyncCalls (2.99)
 
-ZeosDBO は TDataSet 派生の DB 接続コンポーネントです (概要はこちら)。簡単に言えば FireDAC みたいなものです。AsyncCalls はマルチスレッドのライブラリです。
+ZeosDBO は TDataSet 派生の DB 接続コンポーネントです ([概要はこちら](http://ht-deko.com/delphiforum/?vasthtmlaction=viewtopic&t=1263.0))。簡単に言えば FireDAC みたいなものです。AsyncCalls はマルチスレッドのライブラリです。
 
 Firebird Database Converter では僕がよく使う IBX は一切使われていません。これは Firebird と Interbase の API や SQL 構文の差異を吸収できないためです。DB アクセスだけなら クライアントライブラリのリネーム程度で問題なく動作しますが (SQL 投げてるだけなので)、IBConsole の雑談でも書きましたが Firebird のちょっと込み入った処理には IBX は不向きです。コード量が少なくて済むので使えるものなら使いたかったのですけどね。
 
