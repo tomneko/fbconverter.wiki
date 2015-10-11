@@ -1,5 +1,7 @@
 Firebird Database Converter (fbconverter)
 
+![](http://ht-deko.com/dk_pic/fbc_01.png)
+
 名前の通り、Firebird のデータベースを別のデータベースに変換します。例えば…
 
     SJIS_0208 の DB を UNICODE_FSS / UTF-8 にコンバートしたい！
@@ -84,6 +86,8 @@ Firebird Database Converter の使い方 (変換元)
 
 さて、Firebird Database Converter の使い方です。まずは変換元の設定から。
 
+![](http://ht-deko.com/dk_pic/fbc_02.png)
+
     変換元の Firebird サーバに接続するクライアントのバージョンです。
     変換元の Firebird サーバホスト名です。ローカルで変換するには localhost や 127.0.0.1 を指定します。
     変換元の Firebird サーバポート番号です。ポート番号を変更していなければ 3050 でいいです。
@@ -92,17 +96,19 @@ Firebird Database Converter の使い方 (変換元)
     変換元の Firebird サーバに接続するためのユーザ名です。通常は SYSDBA でいいです。
     変換元の Firebird サーバに接続するためのパスワードです。Windows の場合にはデフォルトで masterkey ですが、Linux サーバの場合には masterkey ではない事があります。
     変換元のサーバに接続できるかどうかのテストを行います。
+![](http://ht-deko.com/dk_pic/fbc_03.png)
 
     変換元のサーバのバージョンと 1. で指定したクライアントのバージョンに相違がある場合には上記のダイアログが出ます。[はい] を押すと 1. を 変換元のサーバのバージョンと同じものに変更します。
     変換元のデータベースの文字コードです。判らない場合にはそのままにしておいてください。
     変換元のデータベースの文字コードを自動判別し、9. を変更します。
     変換元のデータベースの情報を表示します。
-
+![](http://ht-deko.com/dk_pic/fbc_04.png)
     ODS (On Disk Structure) 番号等を取得できます。
 
 Firebird Database Converter の使い方 (変換先)
 
 次は変換先の設定です。
+![](http://ht-deko.com/dk_pic/fbc_05.png)
 
     変換先の Firebird サーバに接続するクライアントのバージョンです。変換先には同梱されている Firebird Embedded Server を使う事もできます。
     変換先の Firebird サーバホスト名です。ローカルで変換するには localhost や 127.0.0.1 を指定します。
@@ -112,6 +118,7 @@ Firebird Database Converter の使い方 (変換先)
     変換先の Firebird サーバに接続するためのユーザ名です。通常は SYSDBA でいいです。
     変換先の Firebird サーバに接続するためのパスワードです。Windows の場合にはデフォルトで masterkey ですが、Linux サーバの場合には masterkey ではない事があります。
     変換先のサーバに接続できるかどうかのテストを行います。
+![](http://ht-deko.com/dk_pic/fbc_03.png)
 
     変換先のサーバのバージョンと 1. で指定したクライアントのバージョンに相違がある場合には上記のダイアログが出ます。[はい] を押すと 1. を 変換先のサーバのバージョンと同じものに変更します。
     変換先のデータベースの文字コードです。デフォルトで Unicode 系の文字コード (UNICODE_FSS / UTF8) が指定されます。
