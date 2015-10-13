@@ -66,7 +66,7 @@ Firebird Database Converter に ZeosDBO を使うのは早々に決まりまし�
 
 おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos、おのれ Zeos
 
-この件ですが、実は Delphi Forum に既に投稿してあります。いくつかの解決策は Firebird日本ユーザー会や Firebird の書籍でおなじみ林さんが Zeos のバグトラッカーに報告＆パッチ提供されています。
+この件ですが、実は [Delphi Forum に既に投稿してあります](http://ht-deko.com/delphiforum/?vasthtmlaction=viewtopic&t=1264.0)。いくつかの解決策は Firebird日本ユーザー会や Firebird の書籍でおなじみ林さんが Zeos のバグトラッカーに報告＆パッチ提供されています。
 
 * [#111 Firebird Blob Sub Type](http://sourceforge.net/p/zeoslib/tickets/111/)<br>
 Blob サブタイプ -1 でエラーになる
