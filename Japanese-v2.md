@@ -1,3 +1,5 @@
+![fbconverter — Firebird Database Converter](https://raw.githubusercontent.com/tomneko/fbconverter/master/assets/fbconverter-banner.png)
+
 # fbconverter v2.0.0 日本語ガイド
 
 fbconverter は、Firebird サーバーからスキーマとデータを読み取り、別バージョンのデータベースを新規作成する Windows ツールです。従来の GUI 操作や開発の経緯は、富永さんの[日本語記事](https://github.com/tomneko/fbconverter/wiki/Japanese)を参照してください。

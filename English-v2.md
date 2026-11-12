@@ -1,3 +1,5 @@
+![fbconverter — Firebird Database Converter](https://raw.githubusercontent.com/tomneko/fbconverter/master/assets/fbconverter-banner.png)
+
 # fbconverter v2.0.0 English guide
 
 fbconverter is a Windows tool that reads the schema and data from a Firebird database and creates a new database for another Firebird version. See the [Japanese v2.0.0 guide](https://github.com/tomneko/fbconverter/wiki/Japanese-v2) for the Japanese edition.
